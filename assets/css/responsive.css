@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Practical Assessment System - Comprehensive Mobile & Tablet Responsiveness
+   ========================================================================== */
+
+/* Mobile Backdrop Overlay */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1055;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tablets & Mobile Devices (<= 991.98px) */
+@media (max-width: 991.98px) {
+  html, body, #wrapper {
+    height: auto !important;
+    min-height: 100vh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  /* Off-canvas Mobile Navigation Drawer */
+  #sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 280px !important;
+    max-width: 85vw !important;
+    min-width: auto !important;
+    height: 100vh !important;
+    z-index: 1060 !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+    margin-left: 0 !important;
+  }
+
+  #sidebar.active {
+    transform: translateX(0) !important;
+  }
+
+  #content {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100vh;
+    overflow-x: hidden !important;
+  }
+
+  .main-content-body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Sticky Top Navbar */
+  .main-navbar {
+    padding: 0.5rem 0.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+  }
+
+  .main-navbar .user-details-box {
+    gap: 0.5rem;
+  }
+
+  .container-fluid {
+    padding: 0.75rem !important;
+  }
+
+  .card-custom, .report-panel {
+    padding: 0.85rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  .stat-card {
+    margin-bottom: 0.75rem;
+    padding: 0.85rem;
+  }
+
+  .stat-card .stat-info h3 {
+    font-size: 1.3rem;
+  }
+
+  /* Form Responsive Stacking */
+  .card-custom form.row > div[class*="col-"],
+  form.row.g-3 > div[class*="col-"],
+  form.row.g-2 > div[class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-custom form button[type="submit"] {
+    width: 100% !important;
+    margin-top: 0.5rem;
+  }
+
+  /* Touch Scrollable Responsive Tables */
+  .table-responsive {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    border-radius: var(--radius-md, 12px);
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color, #e2e8f0);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .table-responsive table {
+    min-width: 650px;
+  }
+
+  /* Table container overflow fallback */
+  .card-body:has(> table),
+  .card-custom:has(> table) {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .d-flex.gap-2.flex-wrap,
+  .d-flex.justify-content-between {
+    gap: 0.5rem !important;
+  }
+
+  .btn-group {
+    display: flex;
+    width: 100%;
+  }
+
+  .btn-group .btn {
+    flex: 1;
+  }
+}
+
+/* Medium & Mobile Screens (<= 768px) */
+@media (max-width: 768px) {
+  /* Hide redundant navbar text block to prevent header overflow */
+  .main-navbar .user-details-box .user-info-text {
+    display: none !important;
+  }
+
+  .theme-toggle-btn #themeText {
+    display: none !important;
+  }
+
+  .theme-toggle-btn {
+    padding: 0.4rem 0.5rem !important;
+  }
+}
+
+/* Smartphones & Small Screens (<= 575.98px) */
+@media (max-width: 575.98px) {
+  h3, .h3 { font-size: 1.25rem !important; }
+  h4, .h4 { font-size: 1.1rem !important; }
+  h5, .h5 { font-size: 1rem !important; }
+
+  .main-navbar {
+    padding: 0.45rem 0.5rem;
+  }
+
+  .btn-sm {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .form-control, .form-select, .btn {
+    min-height: 44px;
+    font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+  }
+
+  .modal-dialog {
+    margin: 0.5rem auto !important;
+    max-width: 96% !important;
+  }
+
+  .modal-content {
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .modal-body {
+    padding: 1rem;
+  }
+
+  .modal-footer {
+    padding: 0.75rem 1rem;
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .badge {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}

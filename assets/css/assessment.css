@@ -1,0 +1,43 @@
+/* Practical Assessment Module Stylesheet */
+.rubric-table th {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  padding: 0.85rem 1rem;
+}
+
+.marks-input {
+  width: 75px;
+  text-align: center;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-color);
+  transition: all 0.25s ease;
+}
+
+.marks-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  outline: none;
+}
+
+.total-score-badge {
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.25s ease;
+}
+
+.total-score-badge.high { background: #dcfce7; color: #15803d; }
+.total-score-badge.medium { background: #fef9c3; color: #a16207; }
+.total-score-badge.low { background: #fee2e2; color: #b91c1c; }
+
+[data-theme="dark"] .total-score-badge.high { background: #064e3b; color: #a7f3d0; }
+[data-theme="dark"] .total-score-badge.medium { background: #713f12; color: #fef08a; }
+[data-theme="dark"] .total-score-badge.low { background: #7f1d1d; color: #fecaca; }

@@ -1,0 +1,849 @@
+/* Practical Assessment System - Split-Screen Modern Login Layout */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: #f1f5f9 !important;
+}
+
+/* Keyframe Animations for Staggered Entrance */
+@keyframes fadeInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-24px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInZoom {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInScaleUp {
+    0% {
+        opacity: 0;
+        transform: scale(0.98) translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.split-login-wrapper {
+    display: flex;
+    flex-direction: row;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #f1f5f9;
+}
+
+/* LEFT BLUE PANEL */
+.left-blue-panel {
+    width: 50%;
+    height: 100vh;
+    background: #002147;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 3rem;
+    position: relative;
+    z-index: 2;
+    overflow: hidden !important;
+    box-shadow: none !important;
+}
+
+/* WATERMARK BACKGROUND IMAGE INSIDE BLUE PANEL (Static, Non-Animated) */
+.left-blue-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/zeal_campus_watermark.jpg');
+    background-size: 118% 118%;
+    background-position: left 25% center;
+    background-repeat: no-repeat;
+    opacity: 0.16;
+    filter: contrast(1.12) brightness(1.02);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* REVERSED SVG CURVED DESIGN ELEMENT */
+.panel-curve-svg-reversed {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75px;
+    height: 100vh;
+    z-index: 3;
+    pointer-events: none;
+    background: transparent !important;
+    border: none !important;
+}
+
+.panel-curve-svg-reversed path {
+    fill: #f1f5f9 !important;
+}
+
+.blue-panel-inner {
+    max-width: 500px;
+    width: 100%;
+    z-index: 4;
+}
+
+/* STAGGERED ENTRANCE ANIMATIONS FOR LEFT PANEL ELEMENTS */
+.blue-panel-inner .college-logo-container {
+    animation: fadeInZoom 0.45s ease-out 0.05s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .college-name-heading {
+    animation: fadeInUp 0.45s ease-out 0.12s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .college-sub-text {
+    animation: fadeInUp 0.45s ease-out 0.18s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .accreditation-line {
+    animation: fadeInUp 0.45s ease-out 0.24s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .dept-badge-pill {
+    animation: fadeInUp 0.45s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .custom-divider {
+    animation: fadeInUp 0.45s ease-out 0.36s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .system-title-heading {
+    animation: fadeInUp 0.45s ease-out 0.42s forwards;
+    opacity: 0;
+}
+
+.blue-panel-inner .system-tagline {
+    animation: fadeInUp 0.45s ease-out 0.48s forwards;
+    opacity: 0;
+}
+
+/* CIRCULAR LOGO BADGE */
+.college-logo-container {
+    width: 165px;
+    height: 165px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: -25px auto 1.1rem auto;
+    border: 4px solid #ffffff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    padding: 6px;
+}
+
+.college-logo-img {
+    max-height: 142px;
+    max-width: 142px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+}
+
+.college-name-heading {
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.college-sub-text {
+    font-size: 1.0rem;
+    color: #ffffff;
+    margin-bottom: 0.55rem;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.accreditation-line {
+    font-size: 0.8rem;
+    color: #93c5fd;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.3px;
+}
+
+.dept-badge-pill {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.25);
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    color: #ffffff;
+    padding: 0.52rem 1.35rem;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    margin-bottom: 0.3rem;
+}
+
+.custom-divider {
+    position: relative;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    margin: 1.1rem 0;
+}
+
+.divider-icon-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #002147;
+    padding: 0 12px;
+    color: #60a5fa;
+    font-size: 1.05rem;
+}
+
+.system-title-heading {
+    font-size: 1.44rem;
+    font-weight: 850;
+    line-height: 1.3;
+    color: #ffffff;
+    margin-bottom: 0.45rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.system-tagline {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    letter-spacing: 2.3px;
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* RIGHT LIGHT PANEL */
+.right-light-panel {
+    width: 50%;
+    height: 100vh;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem 0.5rem 2.5rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden !important;
+}
+
+/* Scale-up and Fade-in Effect for Right Login Card Wrapper */
+.login-wrapper-inner {
+    max-width: 440px;
+    width: 100%;
+    animation: fadeInScaleUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ROLE SELECTION BADGE */
+.role-select-badge {
+    display: inline-block;
+    background: #002147;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 0.25rem 0.85rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 10px rgba(0, 33, 71, 0.15);
+}
+
+/* COMPACT ROLE SELECTOR GRID */
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+/* CLEAN PREMIUM WHITE ROLE SELECTION CARDS (NO TOP STRIPS) */
+.role-box {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+    padding: 6px 3px !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    color: #334155 !important;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    user-select: none !important;
+    box-shadow: 0 3px 8px rgba(0, 33, 71, 0.04) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* NO TOP ACCENT STRIPS */
+.role-box::before {
+    display: none !important;
+}
+
+/* ROLE-SPECIFIC SOFT PASTEL CIRCULAR ICON BACKGROUNDS */
+
+/* 1. Admin - Soft Pastel Red */
+.role-box[data-role="admin"] .role-box-icon { 
+    background: rgba(239, 68, 68, 0.14) !important; 
+    color: #dc2626 !important; 
+}
+
+/* 2. HOD - Soft Pastel Blue */
+.role-box[data-role="hod"] .role-box-icon { 
+    background: rgba(59, 130, 246, 0.14) !important; 
+    color: #2563eb !important; 
+}
+
+/* 3. Subject Teacher (Faculty) - Soft Pastel Green */
+.role-box[data-role="faculty"] .role-box-icon { 
+    background: rgba(16, 185, 129, 0.14) !important; 
+    color: #059669 !important; 
+}
+
+/* 4. Class Teacher - Soft Pastel Orange */
+.role-box[data-role="class_teacher"] .role-box-icon { 
+    background: rgba(249, 115, 22, 0.14) !important; 
+    color: #ea580c !important; 
+}
+
+/* 5. GFM - Soft Pastel Purple */
+.role-box[data-role="gfm"] .role-box-icon { 
+    background: rgba(139, 92, 246, 0.14) !important; 
+    color: #7c3aed !important; 
+}
+
+/* 6. Student - Soft Pastel Cyan */
+.role-box[data-role="student"] .role-box-icon { 
+    background: rgba(6, 182, 212, 0.14) !important; 
+    color: #0891b2 !important; 
+}
+
+/* 7. Parent - Soft Pastel Pink */
+.role-box[data-role="parent"] .role-box-icon { 
+    background: rgba(236, 72, 153, 0.14) !important; 
+    color: #db2777 !important; 
+}
+
+/* SOFT PASTEL CIRCULAR ICON CONTAINER */
+.role-box-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50% !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.98rem;
+    margin: 0 auto 2px auto;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.28s ease !important;
+}
+
+.role-box-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.1;
+    display: block;
+    color: #334155;
+    transition: color 0.28s ease;
+}
+
+/* ROLE CARD HOVER STATE: LIFT 3.5px, SOFT SHADOW & ICON ENLARGEMENT */
+.role-box:hover {
+    transform: translateY(-2.5px) !important;
+    box-shadow: 0 8px 18px -3px rgba(0, 33, 71, 0.12), 0 0 12px rgba(59, 130, 246, 0.15) !important;
+    border-color: #3b82f6 !important;
+    background: #ffffff !important;
+}
+
+.role-box:hover .role-box-icon {
+    transform: scale(1.06) !important;
+}
+
+/* SELECTED ACTIVE ROLE STATE: CLEAN LIGHT BLUE TINT BACKGROUND & BLUE BORDER */
+.role-box.active {
+    background: #f0f7ff !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.2), 0 0 10px rgba(59, 130, 246, 0.2) !important;
+}
+
+.role-box.active .role-box-title {
+    color: #002147 !important;
+    font-weight: 800 !important;
+}
+
+.role-box.active::after {
+    content: '\f272'; /* bootstrap-icons check-circle-fill */
+    font-family: 'bootstrap-icons';
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    font-size: 0.65rem;
+    color: #2563eb;
+    animation: fadeIn 0.25s ease-out;
+}
+
+/* COMPACT PROFESSIONAL LOGIN CARD */
+.login-form-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 12px 28px -6px rgba(0, 33, 71, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    padding: 1rem 1.25rem;
+    border: none;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.login-card-title-area {
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.login-card-title-area h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #002147;
+    margin: 0 0 0.15rem 0;
+}
+
+.login-card-title-area p {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.form-group-custom {
+    margin-bottom: 0.65rem;
+}
+
+.field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.2rem;
+}
+
+.field-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-icon {
+    position: absolute;
+    left: 12px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    pointer-events: none;
+    transition: color 0.25s ease;
+}
+
+/* SMOOTH INPUT FOCUS TRANSITION WITH SOFT BLUE SHADOW */
+.field-input {
+    width: 100%;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 0.5rem 0.75rem 0.5rem 2.2rem;
+    font-size: 0.82rem;
+    color: #0f172a;
+    transition: all 0.25s ease;
+}
+
+.field-input:focus {
+    background: #ffffff;
+    border-color: #002147;
+    outline: none;
+    box-shadow: 0 0 0 3.5px rgba(0, 33, 71, 0.12), 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.field-input:focus + .field-icon {
+    color: #002147;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 3px 6px;
+    transition: color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+    color: #002147;
+}
+
+.remember-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.remember-checkbox-label input {
+    accent-color: #002147;
+}
+
+/* FORGOT PASSWORD LINK WITH SMOOTH UNDERLINE ANIMATION */
+.forgot-pwd-link {
+    font-size: 0.75rem;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+    transition: color 0.25s ease;
+}
+
+.forgot-pwd-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1.5px;
+    bottom: -1px;
+    left: 0;
+    background-color: #2563eb;
+    transition: width 0.25s ease;
+}
+
+.forgot-pwd-link:hover {
+    color: #1d4ed8;
+}
+
+.forgot-pwd-link:hover::after {
+    width: 100%;
+}
+
+/* LOGIN BUTTON WITH SUBTLE HOVER LIFT & PRESS ANIMATION */
+.submit-login-btn {
+    background: #002147;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.6rem;
+    border-radius: 9px;
+    border: none;
+    width: 100%;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(0, 33, 71, 0.22);
+}
+
+.submit-login-btn:hover {
+    background: #001530;
+    box-shadow: 0 8px 22px rgba(0, 33, 71, 0.32);
+    transform: translateY(-2px);
+}
+
+.submit-login-btn:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 33, 71, 0.2);
+}
+
+.demo-creds-footer {
+    font-size: 0.68rem;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 0.45rem;
+    margin-top: 0.55rem;
+    text-align: center;
+}
+
+.demo-creds-footer code {
+    color: #002147;
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+.copyright-footer {
+    font-size: 0.72rem;
+}
+
+@media (max-width: 992px) {
+    html, body, body.split-login-body {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        height: auto !important;
+        min-height: 100vh !important;
+    }
+
+    .split-login-wrapper {
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        position: relative !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        width: 100% !important;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+    }
+
+    .left-blue-panel {
+        width: 100% !important;
+        height: auto !important;
+        padding: 1.5rem 1rem !important;
+        box-shadow: none !important;
+    }
+
+    .left-blue-panel .college-logo-img {
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+    .left-blue-panel .college-name-heading {
+        font-size: 1rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .left-blue-panel .college-sub-text {
+        font-size: 0.78rem !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .left-blue-panel .accreditation-line {
+        font-size: 0.75rem !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .left-blue-panel .dept-badge-pill {
+        font-size: 0.75rem !important;
+        padding: 0.25rem 0.6rem !important;
+    }
+
+    .left-blue-panel .system-title-heading {
+        font-size: 1.05rem !important;
+        margin-top: 0.25rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .left-blue-panel .system-tagline {
+        font-size: 0.78rem !important;
+    }
+
+    .left-blue-panel .custom-divider {
+        margin: 0.5rem 0 !important;
+    }
+
+    .panel-curve-svg-reversed {
+        display: none !important;
+    }
+
+    .right-light-panel {
+        width: 100% !important;
+        height: auto !important;
+        padding: 1.5rem 1rem 2.5rem 1rem !important;
+    }
+
+    .login-wrapper-inner {
+        max-width: 100% !important;
+    }
+
+    .role-grid {
+        gap: 0.4rem !important;
+    }
+
+    .role-box {
+        padding: 0.5rem 0.25rem !important;
+    }
+
+    .role-box-title {
+        font-size: 0.72rem !important;
+    }
+
+    .role-box-icon {
+        font-size: 0.95rem !important;
+    }
+
+    .login-form-card .form-control {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+}
+
+/* STANDALONE AUTHENTICATION CARD STYLES */
+body.login-body {
+    min-height: 100vh !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #002147 0%, #0f2c59 50%, #1e3a8a 100%) !important;
+    padding: 2rem 1rem !important;
+    overflow-y: auto !important;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    width: 100%;
+    max-width: 480px;
+    padding: 2.25rem 2rem;
+    margin: auto;
+    animation: fadeInScaleUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.login-card-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.logo-badge {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #002147 0%, #2563eb 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.85rem auto;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    font-size: 1.65rem;
+}
+
+.login-card-header h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #002147;
+    margin-bottom: 0.3rem;
+}
+
+.login-card-header p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.login-card-body {
+    width: 100%;
+}
+
+.btn-primary-login {
+    background: linear-gradient(135deg, #002147 0%, #1e40af 100%);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.65rem 1.25rem;
+    border-radius: 9px;
+    border: none;
+    width: 100%;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 14px rgba(0, 33, 71, 0.25);
+    display: block;
+    text-align: center;
+}
+
+.btn-primary-login:hover {
+    background: linear-gradient(135deg, #001530 0%, #1d4ed8 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(0, 33, 71, 0.35);
+    transform: translateY(-2px);
+}
+
+.btn-primary-login:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.password-rules-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    text-align: left;
+}
+
+.password-rules-header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.password-rule-item {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+.password-rule-item.text-danger {
+    color: #dc2626 !important;
+}
+
+.password-rule-item.text-success {
+    color: #16a34a !important;
+    font-weight: 700;
+}

@@ -1,0 +1,5 @@
+# Environment / Local settings
+.env
+.idea/
+.vscode/
+*.log
